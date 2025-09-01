@@ -16,7 +16,7 @@ export const Locations: React.FC = () => {
       name: 'Community Food Bank',
       category: 'food_bank',
       address: '123 Main Street, Downtown',
-      phone: '+1 (555) 123-4567',
+      phone: '+2547.....',
       website: 'www.communityfoodbank.org',
       hours: 'Mon-Fri 9AM-5PM',
       description: 'Provides free groceries and meals to families in need',
@@ -28,7 +28,7 @@ export const Locations: React.FC = () => {
       name: 'St. Mary\'s Soup Kitchen',
       category: 'soup_kitchen',
       address: '456 Church Ave, Midtown',
-      phone: '+1 (555) 234-5678',
+      phone: '+254...',
       website: 'www.stmarys.org',
       hours: 'Daily 11AM-2PM',
       description: 'Hot meals served daily, no questions asked',
@@ -40,7 +40,7 @@ export const Locations: React.FC = () => {
       name: 'Mobile Food Pantry',
       category: 'mobile',
       address: 'City Park, North Side',
-      phone: '+1 (555) 345-6789',
+      phone: '+254...',
       website: null,
       hours: 'Saturdays 10AM-12PM',
       description: 'Mobile pantry serving fresh produce and essentials',
@@ -52,25 +52,14 @@ export const Locations: React.FC = () => {
       name: 'Salvation Army Center',
       category: 'shelter',
       address: '789 Hope Street, East District',
-      phone: '+1 (555) 456-7890',
+      phone: '+254...',
       website: 'www.salvationarmy.org',
       hours: '24/7',
       description: 'Shelter, meals, and support services',
       distance: '1.8 miles',
       status: 'open'
-    },
-    {
-      id: 5,
-      name: 'University Food Pantry',
-      category: 'food_bank',
-      address: 'Student Union Building, Campus',
-      phone: '+1 (555) 567-8901',
-      website: 'www.university.edu/foodpantry',
-      hours: 'Mon-Thu 12PM-6PM',
-      description: 'Free food assistance for students and staff',
-      distance: '3.0 miles',
-      status: 'closed'
     }
+
   ];
 
   const categories = [
