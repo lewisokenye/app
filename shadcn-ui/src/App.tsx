@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
+import { ThemeProvider } from '@/contexts/ThemeContext';
 import { Navigation } from '@/components/Navigation';
 import Index from './pages/Index';
 import { Dashboard } from './pages/Dashboard';
@@ -33,7 +34,7 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navigation currentPage={currentPage} onPageChange={setCurrentPage} />
       <main>
         {renderPage()}
@@ -43,12 +44,14 @@ const AppContent: React.FC = () => {
 };
 
 const App = () => (
-  <AuthProvider>
-    <TooltipProvider>
-      <Toaster />
-      <AppContent />
-    </TooltipProvider>
-  </AuthProvider>
+  <ThemeProvider>
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <AppContent />
+      </TooltipProvider>
+    </AuthProvider>
+  </ThemeProvider>
 );
 
 export default App;

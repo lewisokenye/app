@@ -9,6 +9,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Heart, Home, DollarSign, MapPin, User, LogOut } from 'lucide-react';
 
 interface NavigationProps {
@@ -27,13 +28,13 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onPageChang
   ];
 
   return (
-    <nav className="bg-white shadow-sm border-b sticky top-0 z-50">
+    <nav className="bg-white dark:bg-gray-900 shadow-sm border-b dark:border-gray-700 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center space-x-2">
             <Heart className="h-8 w-8 text-green-600" />
-            <span className="text-xl font-bold text-gray-900">HungerLink</span>
+            <span className="text-xl font-bold text-gray-900 dark:text-white">HungerLink</span>
           </div>
 
           {/* Navigation Menu */}
@@ -46,8 +47,8 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onPageChang
                     <NavigationMenuLink
                       className={`flex items-center space-x-2 px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                         currentPage === item.id
-                          ? 'bg-green-100 text-green-700'
-                          : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+                          ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300'
+                          : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800'
                       }`}
                       onClick={() => onPageChange(item.id)}
                     >
@@ -60,9 +61,10 @@ export const Navigation: React.FC<NavigationProps> = ({ currentPage, onPageChang
             </NavigationMenuList>
           </NavigationMenu>
 
-          {/* User Menu */}
+          {/* User Menu & Theme Toggle */}
           <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-2 text-sm text-gray-600">
+            <ThemeToggle />
+            <div className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300">
               <User className="h-4 w-4" />
               <span>Welcome, {user?.fullname || user?.username}</span>
             </div>

@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Heart, Loader2 } from 'lucide-react';
 
 export const AuthForm: React.FC = () => {
@@ -57,13 +58,17 @@ export const AuthForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-blue-50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 p-4">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
+      
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
             <Heart className="h-12 w-12 text-green-600" />
           </div>
-          <CardTitle className="text-2xl font-bold text-gray-900">HungerLink</CardTitle>
+          <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">HungerLink</CardTitle>
           <CardDescription>
             Connecting communities to fight hunger together
           </CardDescription>
