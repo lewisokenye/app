@@ -1,0 +1,136 @@
+$ cd /workspace/uploads/new
+$ ls -la
+
+total 645
+drwxr-xr-x 53 root root 221184 Sep  1 02:55 .
+drwxr-xr-x 54 root root 225280 Sep  1 02:55 ..
+drwxr-xr-x  3 root root   8192 Sep  1 02:55 .vscode
+drwxr-xr-x  8 root root  28672 Sep  1 02:55 dashboard
+drwxr-xr-x 18 root root  73728 Sep  1 02:55 donations
+drwxr-xr-x  6 root root  20480 Sep  1 02:55 gamification
+drwxr-xr-x 17 root root  69632 Sep  1 02:55 locations
+-rw-r--r--  1 root root   2026 Sep  1 02:55 login.html
+-rw-r--r--  1 root root   2663 Sep  1 02:55 logins.py
+drwxr-xr-x  3 root root   8192 Sep  1 02:55 static
+$ find . -type f -name "*.py" -o -name "*.html" -o -name "*.js" -o -name "*.css" -o -name "*.json" | head -20
+
+./.vscode/settings.json
+./dashboard/backend/routes/rewards.js
+./dashboard/backend/server.js
+./donations/backend/mpesa-utilis.js
+./donations/backend/package.json
+./donations/backend/server.js
+./donations/frontend/package.json
+./gamification/backend/donations.js
+./locations/backend/db.js
+./locations/backend/routes/ai.js
+./locations/backend/routes/foodSources.js
+./locations/backend/server.js
+./login.html
+./logins.py
+./static/script.js
+$ ls -la dashboard/
+
+total 268
+drwxr-xr-x  8 root root  28672 Sep  1 02:55 .
+drwxr-xr-x 53 root root 221184 Sep  1 02:55 ..
+drwxr-xr-x  5 root root  16384 Sep  1 02:55 backend
+drwxr-xr-x  3 root root   8192 Sep  1 02:55 frontend
+$ ls -la donations/
+
+total 356
+drwxr-xr-x 18 root root  73728 Sep  1 02:55 .
+drwxr-xr-x 53 root root 221184 Sep  1 02:55 ..
+drwxr-xr-x  7 root root  28672 Sep  1 02:55 backend
+drwxr-xr-x 11 root root  40960 Sep  1 02:55 frontend
+$ find . -name "package.json" -exec cat {} \;
+
+{
+  "name": "hungerlink-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "axios": "^1.5.0",
+    "body-parser": "^1.20.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.2",
+    "mysql": "^2.18.1",
+    "stripe": "^12.0.0",
+    "openai": "^4.0.0" 
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}
+{
+  "name": "hungerlink-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "tailwindcss": "^3.4.0",
+    "@stripe/react-stripe-js": "^2.2.0",
+    "@stripe/stripe-js": "^2.0.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  }
+}
+$ cd /workspace/shadcn-ui
+
+$ pnpm i && pnpm run lint && pnpm run build
+
+Lockfile is up to date, resolution step is skipped
+Packages: +427
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.../node_modules/@swc/core postinstall$ node postinstall.js
+.../node_modules/@swc/core postinstall: Done
+.../esbuild@0.25.8/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.21.5/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.25.8/node_modules/esbuild postinstall: Done
+.../esbuild@0.21.5/node_modules/esbuild postinstall: Done
+
+Done in 1.8s
+
+> shadcnui@ lint /workspace/shadcn-ui
+> eslint --quiet ./src
+
+
+/workspace/shadcn-ui/src/contexts/AuthContext.tsx
+  48:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  70:26  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/workspace/shadcn-ui/src/pages/Donations.tsx
+  18:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 3 problems (3 errors, 0 warnings)
+
+ ELIFECYCLE  Command failed with exit code 1.
+$ pnpm run lint && pnpm run build
+
+
+> shadcnui@ lint /workspace/shadcn-ui
+> eslint --quiet ./src
+
+
+> shadcnui@ build /workspace/shadcn-ui
+> vite build
+
+vite v5.4.19 building for production...
+transforming...
+✓ 1679 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.00 kB │ gzip:   0.47 kB
+dist/assets/index-BG6CDznF.css   63.56 kB │ gzip:  11.05 kB
+dist/assets/index-C5Da77mR.js   378.78 kB │ gzip: 117.15 kB
+✓ built in 4.58s

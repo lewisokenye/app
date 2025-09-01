@@ -1,0 +1,38 @@
+$ cd /workspace/uploads/new
+$ ls -la
+
+total 645
+drwxr-xr-x 53 root root 221184 Sep  1 02:55 .
+drwxr-xr-x 54 root root 225280 Sep  1 02:55 ..
+drwxr-xr-x  3 root root   8192 Sep  1 02:55 .vscode
+drwxr-xr-x  8 root root  28672 Sep  1 02:55 dashboard
+drwxr-xr-x 18 root root  73728 Sep  1 02:55 donations
+drwxr-xr-x  6 root root  20480 Sep  1 02:55 gamification
+drwxr-xr-x 17 root root  69632 Sep  1 02:55 locations
+-rw-r--r--  1 root root   2026 Sep  1 02:55 login.html
+-rw-r--r--  1 root root   2663 Sep  1 02:55 logins.py
+drwxr-xr-x  3 root root   8192 Sep  1 02:55 static
+$ find . -type f -name "*.py" -o -name "*.html" -o -name "*.js" -o -name "*.css" -o -name "*.json" | head -20
+
+./.vscode/settings.json
+./dashboard/backend/routes/rewards.js
+./dashboard/backend/server.js
+./donations/backend/mpesa-utilis.js
+./donations/backend/package.json
+./donations/backend/server.js
+./donations/frontend/package.json
+./gamification/backend/donations.js
+./locations/backend/db.js
+./locations/backend/routes/ai.js
+./locations/backend/routes/foodSources.js
+./locations/backend/server.js
+./login.html
+./logins.py
+./static/script.js
+$ ls -la dashboard/
+
+total 268
+drwxr-xr-x  8 root root  28672 Sep  1 02:55 .
+drwxr-xr-x 53 root root 221184 Sep  1 02:55 ..
+drwxr-xr-x  5 root root  16384 Sep  1 02:55 backend
+drwxr-xr-x  3 root root   8192 Sep  1 02:55 frontend

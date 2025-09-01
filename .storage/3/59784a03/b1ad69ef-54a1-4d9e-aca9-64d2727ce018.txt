@@ -1,0 +1,14 @@
+$ cd /workspace/uploads/new
+$ ls -la
+
+total 645
+drwxr-xr-x 53 root root 221184 Sep  1 02:55 .
+drwxr-xr-x 54 root root 225280 Sep  1 02:55 ..
+drwxr-xr-x  3 root root   8192 Sep  1 02:55 .vscode
+drwxr-xr-x  8 root root  28672 Sep  1 02:55 dashboard
+drwxr-xr-x 18 root root  73728 Sep  1 02:55 donations
+drwxr-xr-x  6 root root  20480 Sep  1 02:55 gamification
+drwxr-xr-x 17 root root  69632 Sep  1 02:55 locations
+-rw-r--r--  1 root root   2026 Sep  1 02:55 login.html
+-rw-r--r--  1 root root   2663 Sep  1 02:55 logins.py
+drwxr-xr-x  3 root root   8192 Sep  1 02:55 static
