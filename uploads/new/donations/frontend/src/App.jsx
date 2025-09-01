@@ -1,27 +1,35 @@
-import React from "react";
-import DonationForm from "./components/DonationForm";
-import Marketplace from "./components/Marketplace";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Link } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import Donations from "./pages/Donations";
+import Marketplace from "./pages/Marketplace";
+import Rewards from "./pages/Rewards";
+import MapView from "./pages/MapView";
+
+
+export default function Navbar() {
+  return (
+    <nav className="flex gap-4 p-4 bg-green-600 text-white">
+      <Link to="/">Dashboard</Link>
+      <Link to="/donations">Donations</Link>
+      <Link to="/marketplace">Marketplace</Link>
+      <Link to="/rewards">Rewards</Link>
+      <Link to="/map">Map</Link>
+    </nav>
+  );
+}
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-orange-50 p-6">
-      <header className="max-w-6xl mx-auto flex justify-between items-center py-6">
-        <h1 className="text-3xl font-bold text-green-800">HungerLink</h1>
-        <nav>
-          <a href="#donate" className="px-3">Donate</a>
-          <a href="#marketplace" className="px-3">Marketplace</a>
-        </nav>
-      </header>
-
-      <main className="max-w-6xl mx-auto space-y-10">
-        <section id="donate">
-          <DonationForm />
-        </section>
-
-        <section id="marketplace">
-          <Marketplace />
-        </section>
-      </main>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/donations" element={<Donations />} />
+        <Route path="/marketplace" element={<Marketplace />} />
+        <Route path="/rewards" element={<Rewards />} />
+        <Route path="/map" element={<MapView />} />
+      </Routes>
+    </Router>
   );
 }
+
